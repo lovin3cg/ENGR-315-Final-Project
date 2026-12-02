@@ -3,7 +3,7 @@
 By Camden Lovings and Connor Gunnell
 
 Objective and Motivation:
-  To analyze data regarding Education, population, Poverty, and Unemployment to find relationships, correlations or other interesting phenomena.
+  To analyze data regarding Education, population, Poverty, and Unemployment to find relationships, correlations or other interesting phenomena, especially pertaining to the 2020 COVID-19 pandemic.
   The team plans to utilize the County-Level Datasets provided by the Department of Agriculture. This data covers 4 files, which are planned to be combined in a list. This dataset lists data for education, poverty, unemployment and median household income, and population over 4 unique CSV files. The primary goal is to try and interpret the data and find potential correlations between the different files. To do this, we are planning to ask these 3 questions:
     1. What effect does population have on Education
     2. For Education, population, Poverty, and Unemployment Harrisonburg was there a time a dip or spike in one group was followed by a dip or spike in a different group.
@@ -14,11 +14,11 @@ Introduction/Context of project:
 
   Current Questions aiming to answer:
 
-  1. What is the rate at which percentage of people with a bachelor's degree or higher, are there counties with a percentage 50% higher than average? Are there counties with 2x times the average?
+  1. What is the rate at which percentage of people with a bachelor's degree or higher, are there counties with a percentage 50% higher than average? Are there counties with 2x times the average? What are the rates for these counties before, during, and after the COVID-19 pandemic of 2020.
 
-  2. For Education, population, and unemployment in Harrisonburg, was there a time a dip or spike in one group was followed by a dip or spike in a different group.
+  2. For Education, population, and unemployment in Harrisonburg, was there a dip or spike in one group that was followed by a dip or spike in a different group during the COVID-19 pandemic?
 
-  3. Does employment have an effect on high school or college graduation, do counties that have high employment have high high school and college graduations?
+  3. Does employment have an effect on high school or college graduation, do counties that have high employment have high high school and college graduations? Did the COVID-19 pandemic affect these? (Before or After 2020?)
 
   
 Implementation Details:
