@@ -16,9 +16,9 @@ Introduction/Context of project:
 
   1. What is the rate at which percentage of people with a bachelor's degree or higher, are there counties with a percentage 50% higher than average? Are there counties with 2x times the average? What are the rates for these counties before, during, and after the COVID-19 pandemic of 2020.
 
-  2. For Education, population, and unemployment in Harrisonburg, was there a dip or spike in one group that was followed by a dip or spike in a different group during the COVID-19 pandemic?
+  2. For Education, and unemployment in Virginia, was there a dip in both during and following the COVID-19 pandemic? If so which had a greater change.
 
-  3. Does employment have an effect on high school or college graduation, do counties that have high employment have high high school and college graduations? Did the COVID-19 pandemic affect these? (Before or After 2020?)
+  3. Of education, employment, and poverty, which had the best recovery following the 2020 COVID-19 pandemic.
 
   
 Implementation Details:
