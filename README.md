@@ -3,8 +3,8 @@
 By Camden Lovings and Connor Gunnell
 
 Objective and Motivation:
-  To analyze data regarding Education, population, Poverty, and Unemployment to find relationships, correlations or other interesting phenomena, especially pertaining to the 2020 COVID-19 pandemic, and particularly the recovery following it.
-  The team plans to utilize the County-Level Datasets provided by the Department of Agriculture. This data covers 4 files, which are planned to be combined in a list. This dataset lists data for education, poverty, unemployment and median household income, and population over 4 unique CSV files. The primary goal is to try and interpret the data and find potential correlations between the different files. To do this, we are planning to ask these 3 questions:
+  To analyze data regarding population, Poverty, and Unemployment to find relationships and correlations pertaining to the 2020 COVID-19 pandemic, and particularly the recovery following it.
+  The team plans to utilize the County-Level Datasets provided by the Department of Agriculture and the US Census Bureau. This data covers 7 files, which are planned to be combined into a list. This dataset lists data for  poverty, unemployment, median household income, and population over 7 unique CSV files. The primary goal is to try and interpret the data and find potential correlations between the different files. To do this, we are planning to ask these 3 questions:
     1. What were the effects of the COVID-19 pandemic on employment?
     2. For poverty and employment in Virginia, what was the effect of the COVID-19 pandemic?
     3. Of all localities, which had the the greatest and worst recoveries in employment between 2020 and 2022? 
