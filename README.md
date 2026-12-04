@@ -5,9 +5,9 @@ By Camden Lovings and Connor Gunnell
 Objective and Motivation:
   To analyze data regarding Education, population, Poverty, and Unemployment to find relationships, correlations or other interesting phenomena, especially pertaining to the 2020 COVID-19 pandemic.
   The team plans to utilize the County-Level Datasets provided by the Department of Agriculture. This data covers 4 files, which are planned to be combined in a list. This dataset lists data for education, poverty, unemployment and median household income, and population over 4 unique CSV files. The primary goal is to try and interpret the data and find potential correlations between the different files. To do this, we are planning to ask these 3 questions:
-    1. What effect does population have on Education
-    2. For Education, population, Poverty, and Unemployment Harrisonburg was there a time a dip or spike in one group was followed by a dip or spike in a different group.
-    3. What are the periods of time that had major changes in population growth? What are some events in this time that might have been responsible?
+    1. What were the effects of the COVID-19 pandemic on employment?
+    2. For poverty and employment in Virginia, what was the effect of the COVID-19 pandemic?
+    3. Of all localities, which had the the greatest recovery in employment between 2020 and 2022? 
 
 Introduction/Context of project: 
   Within the dataset there are four sets of data, and each outlines different subjects. Each dataset comes with a note about the data. For example, the poverty data explains the number of people below the poverty line, and how it counts families combined as being in poverty. The education dataset comes with no notes but does show 49 different pieces of data for each county, from bachelors degrees, to high school graduation rates, to even less than a high school diploma, showing values by decade starting in 1970. The unemployment data shows civilian labor force, employed, and unemployed, as well the unemployment rate for each year from 2000-2023. Finally, the population dataset shows the census data, estimates of population in the years following the census, and the change factors, between births, deaths, domestic migration, and immigration. 
