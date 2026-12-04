@@ -14,11 +14,11 @@ Introduction/Context of project:
 
   Current Questions aiming to answer:
 
-  1. What is the percentage of people with a bachelor's degree or higher before, during, and after the COVID-19 pandemic of 2020.
+  1. What were the effects of the COVID-19 pandemic on employment?
+    
+  3. For poverty and employment in Virginia, what was the effect of the COVID-19 pandemic?
 
-  2. For Education, and unemployment in Virginia, was there a dip in both during and following the COVID-19 pandemic? If so which had a greater change.
-
-  3. Of education, employment, and poverty, which had the best recovery following the 2020 COVID-19 pandemic.
+  4. Of all localities, which had the the greatest recovery in employment between 2020 and 2022? 
 
   
 Implementation Details:
