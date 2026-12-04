@@ -14,7 +14,7 @@ Introduction/Context of project:
 
   Current Questions aiming to answer:
 
-  1. What is the rate at which percentage of people with a bachelor's degree or higher, are there counties with a percentage 50% higher than average? Are there counties with 2x times the average? What are the rates for these counties before, during, and after the COVID-19 pandemic of 2020.
+  1. What is the percentage of people with a bachelor's degree or higher before, during, and after the COVID-19 pandemic of 2020.
 
   2. For Education, and unemployment in Virginia, was there a dip in both during and following the COVID-19 pandemic? If so which had a greater change.
 
