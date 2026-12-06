@@ -10,7 +10,7 @@ Objective and Motivation:
     3. What was the overall job loss in the US due to the COVID-19 pandemic?  
 
 Introduction/Context of project: 
-  Within the dataset there are four sets of data, and each outlines different subjects. Each dataset comes with a note about the data. For example, the poverty data explains the number of people below the poverty line, and how it counts families combined as being in poverty. The education dataset comes with no notes but does show 49 different pieces of data for each county, from bachelors degrees, to high school graduation rates, to even less than a high school diploma, showing values by decade starting in 1970. The unemployment data shows civilian labor force, employed, and unemployed, as well the unemployment rate for each year from 2000-2023. Finally, the population dataset shows the census data, estimates of population in the years following the census, and the change factors, between births, deaths, domestic migration, and immigration. 
+  Within the Department of Agriculture dataset there are four sets of data, and each outlines different subjects: population, education, poverty, and unemployment Each dataset comes with a note about the data. For example, the poverty data explains the number of people below the poverty line, and how it counts families combined as being in poverty. Within this original dataset, we planned originally to examine education data, but found there was inconsistent labeling and no year-by-year data available on education for the years of 2017 - 2023. After this, we pivoted, and found year-by-year poverty data provided by the US census bureau. This data shows the civilian labor force, employed and employed populations, and the unemployment rate for all localities in the US and Puerto Rico. 
 
   Current Questions aiming to answer:
 
@@ -20,9 +20,7 @@ Introduction/Context of project:
 
   
 Implementation Details:
-  Each Data set has a unique "Attribute" column as described above. These attributes separates the data by a specific attribute, ex. within the education data an attribute is "High school diploma only", each attribute is followed by a date. In order for the data to be processed each data set will need to be processed for each specific attribute utilizing .split functions to create separate data based on the year and attribute, the date was then located and stored with a 'for' loop. The .join function was used to recombine attributes without the date. 
-  
-  For the education dataset there was variation in the attribute description, an attribute error list an each unique attribute was entered. A processing function was created which used each unique attribute to filter and standardized each attribute. 
+  Each Data set were turned into data frames using pandas. ***ADD TO THIS***
  
 Results
 
