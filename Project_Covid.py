@@ -12,6 +12,7 @@ Task3 = True
 # Question 1 In order to measure the effects of Covid, what is the better measurement, poverty or employment?
 
 #load the shared datasets
+### NOTE files are sorted as Project -> Python file & Data -> all data
 employment_data = pd.read_csv('Project/Data/Unemployment2023.csv')
 #employment_data = pd.read_csv('C:/Users/conno/OneDrive - James Madison University/Documents/GitHub/ENGR315-fa2026-student/Project/Data/Unemployment2023.csv')
 employment_data['FIPS_Code'] = employment_data['FIPS_Code'].astype(str).str.zfill(5)
