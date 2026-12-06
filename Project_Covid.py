@@ -19,7 +19,7 @@ employment_data['FIPS_Code'] = employment_data['FIPS_Code'].astype(str).str.zfil
 labor =            employment_data[employment_data['Attribute'].str.contains('Civilian_labor_force', regex=False, na=False)]
 labor_percentage = employment_data[employment_data['Attribute'].str.contains('Unemployment_rate', regex=False, na=False)]
 #load the shared map data
-map = gpd.read_file("Project/Data/tl_2026_us_state.shp")
+map = gpd.read_file("ENGR-315-Final-Project/Data/tl_2026_us_state.shp")
 
 def list_sum(list):
     """Function that sums up a segment of data sets to return the total sum"""
