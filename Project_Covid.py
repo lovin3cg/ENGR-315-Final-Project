@@ -13,7 +13,7 @@ Task3 = True
 
 #load the shared datasets
 ### NOTE files are sorted as Project -> Python file & Data -> all data
-employment_data = pd.read_csv('Project/Data/Unemployment2023.csv')
+employment_data = pd.read_csv('ENGR-315-Final-Project/Data/Unemployment2023.csv')
 #employment_data = pd.read_csv('C:/Users/conno/OneDrive - James Madison University/Documents/GitHub/ENGR315-fa2026-student/Project/Data/Unemployment2023.csv')
 employment_data['FIPS_Code'] = employment_data['FIPS_Code'].astype(str).str.zfill(5)
 labor =            employment_data[employment_data['Attribute'].str.contains('Civilian_labor_force', regex=False, na=False)]
