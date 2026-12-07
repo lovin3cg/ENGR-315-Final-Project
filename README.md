@@ -41,6 +41,6 @@ Conclusions
   For the heat map "Potential Loss of Jobs Due to COVID by State (2020-2022)", it was observed that many states performed similarly to what they were expected to gain by 2022 based off our pre-2020 linear regression model. Many states saw net growth, with Texas, Arizona, Utah, Florida, and Michigan gaining the most. By comparison, the states that fared the worst compared to the pre-COVID trend were California, New York, Maryland, Illinois, and Virginia. California fared so poorly their data threw the scale of the rest of the chart, requiring them to get their own special dark red color as to prevent a skewed scale.
     
 References/Source files:
-       [1] U.S. Department of Agriculture, Economic Research Service. (2025, January 31). County-level data sets. https://www.ers.usda.gov/data-products/county-level-data-sets/documentation, Accessed October 21st, 2026.
-       [2] US Census Bureau, “SAIPE Datasets,” Census.gov, Dec. 16, 2024. https://www.census.gov/programs-surveys/saipe/data/datasets.html
-       [3] B. Spilsbury, “Making Heat Maps with Literal Maps: How to Use Python to Construct a Chloropleth,” Towards Data Science, Oct. 05, 2020. https://towardsdatascience.com/making-heat-maps-with-literal-maps-how-to-use-python-to-construct-a-chloropleth-6b65e4e33905/
+    [1] U.S. Department of Agriculture, Economic Research Service. (2025, January 31). County-level data sets. https://www.ers.usda.gov/data-products/county-level-data-sets/documentation, Accessed October 21st, 2026.
+    [2] US Census Bureau, “SAIPE Datasets,” Census.gov, Dec. 16, 2024. https://www.census.gov/programs-surveys/saipe/data/datasets.html
+    [3] B. Spilsbury, “Making Heat Maps with Literal Maps: How to Use Python to Construct a Chloropleth,” Towards Data Science, Oct. 05, 2020. https://towardsdatascience.com/making-heat-maps-with-literal-maps-how-to-use-python-to-construct-a-chloropleth-6b65e4e33905/
