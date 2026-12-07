@@ -5,21 +5,21 @@ from sklearn.linear_model import LinearRegression
 import geopandas as gpd
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 
-Task1 = True
-Task2 = True
+Task1 = False
+Task2 = False
 Task3 = True
 
 # Question 1 In order to measure the effects of Covid, what is the better measurement, poverty or employment?
 
 #load the shared datasets
 ### NOTE files are sorted as Project -> Python file & Data -> all data
-employment_data = pd.read_csv('ENGR-315-Final-Project/Data/Unemployment2023.csv')
+employment_data = pd.read_csv('Project/Data/Unemployment2023.csv')
 #employment_data = pd.read_csv('C:/Users/conno/OneDrive - James Madison University/Documents/GitHub/ENGR315-fa2026-student/Project/Data/Unemployment2023.csv')
 employment_data['FIPS_Code'] = employment_data['FIPS_Code'].astype(str).str.zfill(5)
 labor =            employment_data[employment_data['Attribute'].str.contains('Civilian_labor_force', regex=False, na=False)]
 labor_percentage = employment_data[employment_data['Attribute'].str.contains('Unemployment_rate', regex=False, na=False)]
 #load the shared map data
-map = gpd.read_file("ENGR-315-Final-Project/Data/tl_2026_us_state.shp")
+map = gpd.read_file("Project/Data/tl_2026_us_state.shp")
 
 def list_sum(list):
     """Function that sums up a segment of data sets to return the total sum"""
@@ -147,39 +147,44 @@ if Task2:
 if Task3:
     #load the precovid data
     data_precovid = labor[labor['Attribute'].str.contains('2000|2001|2002|2003|2004|2005|2006|2007|2008|2009|2010|2011|2012|2013|2014|2015|2016|2017|2018|2019', regex=True, na=False)]
-    precovid_state_fips = data_precovid[(data_precovid['FIPS_Code'].str.endswith('000')) & (data_precovid['FIPS_Code'] != '00000')]
-    #find precovid data for virginia
-    virginia_precovid = precovid_state_fips[precovid_state_fips['FIPS_Code'] == '51000']
-    v_precovid_values = virginia_precovid['Value'].to_numpy()
-    v_precovid_values_list = virginia_precovid['Value'].to_list()
-    #using linear regression, predict potential values for 2020, 2021, 2022, 2023
-    v_years = np.arange(2000, 2020).reshape(-1, 1)  # Reshape for sklearn
-    reg = LinearRegression().fit(v_years, v_precovid_values)
-    v_upcoming_years = np.array([[2020], [2021], [2022], [2023]])
-    v_predictiona = float(reg.predict(v_upcoming_years)[0])
-    v_predictionb = float(reg.predict(v_upcoming_years)[1])
-    v_predictionc = float(reg.predict(v_upcoming_years)[2])
-    v_predictiond = float(reg.predict(v_upcoming_years)[3])
+    #precovid_state_fips = data_precovid[(data_precovid['FIPS_Code'].str.endswith('000')) & (data_precovid['FIPS_Code'] != '00000')]
+    precovid_state_fips = data_precovid[(data_precovid['FIPS_Code'].str.endswith('000'))]
     
-    v_precovid_values_list.append(v_predictiona)
-    v_precovid_values_list.append(v_predictionb)
-    v_precovid_values_list.append(v_predictionc)
-    v_precovid_values_list.append(v_predictiond)
-    #load actual covid data
-    v_covid = labor[labor['FIPS_Code'] == '51000']
-    v_covid_value = v_covid['Value'].to_list()
-    v_x = np.arange(2000, 2024)
-    #plot prediction vs actual covid data
-    plt.axvline(x=2020, color='black', linestyle='--', linewidth=2, label='Covid-19 Pandemic') # covid maker
-    plt.plot(v_x, v_covid_value, color='r', linestyle='-', label='Actual Data Post-Covid')
-    plt.plot(v_x, v_precovid_values_list, color='g', linestyle='--', label='Pre-Covid Predictions') # plot this one second so it overlays the other
-    plt.title('Prediction vs actual in virginia')
-    plt.xlabel('Year')
-    plt.ylabel('Labor Force')
-    plt.ylim(4000000, 5000000)  
-    plt.xlim(2015, 2023)
-    plt.legend()
-    plt.show()
+    def plot_job_loss (FIPS, State):
+        precovid = precovid_state_fips[precovid_state_fips['FIPS_Code'] == FIPS]
+        precovid_values = precovid['Value'].to_numpy()
+        precovid_values_list = precovid['Value'].to_list()
+        #using linear regression, predict potential values for 2020, 2021, 2022, 2023
+        years = np.arange(2000, 2020).reshape(-1, 1)  # Reshape for sklearn
+        reg = LinearRegression().fit(years, precovid_values)
+        upcoming_years = np.array([[2020], [2021], [2022], [2023]])
+        predictiona = float(reg.predict(upcoming_years)[0])
+        predictionb = float(reg.predict(upcoming_years)[1])
+        predictionc = float(reg.predict(upcoming_years)[2])
+        predictiond = float(reg.predict(upcoming_years)[3])
+        
+        precovid_values_list.append(predictiona)
+        precovid_values_list.append(predictionb)
+        precovid_values_list.append(predictionc)
+        precovid_values_list.append(predictiond)
+        #load actual covid data
+        covid = labor[labor['FIPS_Code'] == FIPS]
+        covid_value = covid['Value'].to_list()
+        x = np.arange(2000, 2024)
+        #plot prediction vs actual covid data
+        plt.axvline(x=2020, color='black', linestyle='--', linewidth=2, label='Covid-19 Pandemic') # covid maker
+        plt.plot(x, covid_value, color='r', linestyle='-', label='Actual Data Post-Covid')
+        plt.plot(x, precovid_values_list, color='g', linestyle='--', label='Pre-Covid Predictions') # plot this one second so it overlays the other
+        plt.title('Prediction vs actual in '+ State)
+        plt.xlabel('Year')
+        plt.ylabel('Labor Force')
+        plt.ylim(predictiona*0.9, predictiona*1.10)  
+        plt.xlim(2017, 2023)
+        plt.legend()
+        plt.show()
+
+    plot_job_loss('51000', 'Virginia')
+    plot_job_loss('00000', 'United States')
 
     ### Creating a heat map of prediction vs actual for the enire US
 
@@ -217,3 +222,6 @@ if Task3:
     ax.set_xlim(-180, -60)
     plt.tight_layout()
     plt.show()
+
+    plot_job_loss('48000', 'Texas')
+    plot_job_loss('06000', 'California')
