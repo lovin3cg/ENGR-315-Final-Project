@@ -1,4 +1,4 @@
-# ENGR-315-Final-Project
+# ENGR-315-Final-Project: The Effects of COVID-19 on the United States
 
 By Camden Lovings and Connor Gunnell
 
