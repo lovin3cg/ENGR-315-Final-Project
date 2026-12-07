@@ -20,8 +20,12 @@ Introduction/Context of project:
 
   
 Implementation Details:
-  Each Data set were turned into data frames using pandas. ***ADD TO THIS***
- 
+  Each Data set were turned into data frames using a panda "pd.read_csv" and stored as employment before being reduced to labor. The Fips code where then increased to five digits using ".astype(str).str.zfill(5)". The geometric data was stored using a geopandas "gpd.read_file". Once the data was collected for poverty and employment the valued was stored for each year, each was then plotted for 2018 to 2023 for task 1. 
+
+  For task 2, a the data frames where filtered to just  2019 and 2022 using ".str.contains" functions. For each unique FIPS code in the data, the percent difference between the 2019 and 2022 civilian labor force values where collected and stored in a list. This list was turned into a dataframe which was merged based on the FIPS codes with the geo data and plotted. Since the geometry data had the allusion islands on the right side of the map creating a lot of empty space an ".xlim" was used to restrict the plot to just the United States.
+
+  For task 3 A Linear Regression was used to predict labor numbers had covid not happened based on values from 2000 to 2019. A line graph was made with Virginia first to demonstrate the drop. A graph of predicated and actual values where both plotted with the predicated values being represented with a dashed line and plotted after the first so both could be overlayed with each other. To create the heat map a for loop was utilized to create a list of the difference between the actual 2022 value and the predicted 2022 value. The predication was subtracted from the actual so a job loss would be represented with a negative number. The values where plotted with the geography data.
+  
 Results
 
 Question one:
