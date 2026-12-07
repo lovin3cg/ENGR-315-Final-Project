@@ -151,6 +151,12 @@ if Task3:
     precovid_state_fips = data_precovid[(data_precovid['FIPS_Code'].str.endswith('000'))]
     
     def plot_job_loss (FIPS, State):
+        """
+        When given a FIPS code will create plot showcasing the predicated labor loss
+        :param FIPS: The regional FIPS code to be checked, format as str with '##0000'
+        :param State: The states name, is used in naming the graph
+        Returns: Graph
+        """
         precovid = precovid_state_fips[precovid_state_fips['FIPS_Code'] == FIPS]
         precovid_values = precovid['Value'].to_numpy()
         precovid_values_list = precovid['Value'].to_list()
