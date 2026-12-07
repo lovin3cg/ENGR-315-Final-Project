@@ -94,9 +94,9 @@ if Task1:
     #plot labor data
     plt.axvline(x=2020, color='red', linestyle='--', linewidth=2, label='Covid-19 Pandemic')
     plt.bar(x, y_emp)
-    plt.title('Employment in The United States (2018-2023)')
+    plt.title('Unemployment in The United States (2018-2023)')
     plt.xlabel('Year')
-    plt.ylabel('Total Employment Percent, All Ages')
+    plt.ylabel('Total Unemployment Percent, All Ages')
     plt.ylim(min(y_emp)*0.9, max(y_emp)*1.1)  
     plt.legend()
     plt.show()
