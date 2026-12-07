@@ -5,8 +5,8 @@ from sklearn.linear_model import LinearRegression
 import geopandas as gpd
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 
-Task1 = False
-Task2 = False
+Task1 = True
+Task2 = True
 Task3 = True
 
 # Question 1 In order to measure the effects of Covid, what is the better measurement, poverty or employment?
