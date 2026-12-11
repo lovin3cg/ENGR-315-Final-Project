@@ -8,6 +8,8 @@ from matplotlib.colors import LinearSegmentedColormap, Normalize
 Task1 = True
 Task2 = True
 Task3 = True
+Task3A = True
+Task3B = True
 
 # Question 1 In order to measure the effects of Covid, what is the better measurement, poverty or employment?
 
@@ -16,8 +18,9 @@ Task3 = True
 employment_data = pd.read_csv('Project/Data/Unemployment2023.csv')
 #employment_data = pd.read_csv('C:/Users/conno/OneDrive - James Madison University/Documents/GitHub/ENGR315-fa2026-student/Project/Data/Unemployment2023.csv')
 employment_data['FIPS_Code'] = employment_data['FIPS_Code'].astype(str).str.zfill(5)
-labor =            employment_data[employment_data['Attribute'].str.contains('Civilian_labor_force', regex=False, na=False)]
+labor =            employment_data[employment_data['Attribute'].str.contains('Employed', regex=False, na=False)]
 labor_percentage = employment_data[employment_data['Attribute'].str.contains('Unemployment_rate', regex=False, na=False)]
+
 #load the shared map data
 map = gpd.read_file("Project/Data/tl_2026_us_state.shp")
 
@@ -125,6 +128,9 @@ if Task2:
             recovery_rate = (labor_2022_value - labor_2019_value) / labor_2019_value * 100
             fips_two_digit = str(Fips)[:2] # restricts fips to first two digits so it is compatible with geo data
             state_recovery_rates.append((fips_two_digit, recovery_rate))
+    #print(max(state_recovery_rates))
+    #print(min(state_recovery_rates))
+    #print(state_recovery_rates)
     #record in Dataframe
     recoveries_df = pd.DataFrame(state_recovery_rates, columns=['STATEFP', 'Recovery Rate'])
     #merge for geopanda heatmap
@@ -189,45 +195,64 @@ if Task3:
         plt.legend()
         plt.show()
 
-    plot_job_loss('51000', 'Virginia')
     plot_job_loss('00000', 'United States')
 
     ### Creating a heat map of prediction vs actual for the enire US
-
+    def heatmap(Year):
     # create a list of the predicted values for 2022 for every state
-    Employment_diff_2022 = []
-    for Fips in precovid_state_fips['FIPS_Code'].unique():
-        precovid_state = precovid_state_fips[precovid_state_fips['FIPS_Code'] == Fips]
-        precovid_values = precovid_state['Value'].to_numpy()
+        Employment_diff = []
+        for Fips in precovid_state_fips['FIPS_Code'].unique():
+            precovid_state = precovid_state_fips[precovid_state_fips['FIPS_Code'] == Fips]
+            precovid_values = precovid_state['Value'].to_numpy()
 
-        years = np.arange(2000, 2020).reshape(-1, 1)  # Reshape for sklearn
-        reg = LinearRegression().fit(years, precovid_values)
-        upcoming_years = np.array([[2020], [2021], [2022]])
-        prediction = float(reg.predict(upcoming_years)[2])  # Prediction for 2022
+            years = np.arange(2000, 2020).reshape(-1, 1)  # Reshape for sklearn
+            reg = LinearRegression().fit(years, precovid_values)
+            upcoming_years = np.array([[2020], [2021], [2022]])
+            prediction = float(reg.predict(upcoming_years)[2])  # Prediction for 2022
 
-        actual_2022 = labor[labor['Attribute'].str.contains('2022', regex=False, na=False)]
-        actual_2022_fips = actual_2022[actual_2022['FIPS_Code'] == Fips]
-        actual = actual_2022_fips['Value'].tolist()[0]
+            actual_year = labor[labor['Attribute'].str.contains(Year, regex=False, na=False)]
+            actual_fips = actual_year[actual_year['FIPS_Code'] == Fips]
+            actual = actual_fips['Value'].tolist()[0]
 
-        diff = int(actual - prediction) # actual is first so a negative number is present if jobs were lost   
-        Employment_diff_2022.append((str(Fips)[:2], diff))  # Store the predicted value for 2022
-    # record the differences in a data frame
-    diff_df = pd.DataFrame(Employment_diff_2022, columns=['STATEFP', 'Diff'])
-    # merged map
-    merged_recov = map.merge(diff_df, on='STATEFP')
+            diff = int(actual - prediction) # actual is first so a negative number is present if jobs were lost   
+            Employment_diff.append((str(Fips)[:2], diff))  # Store the predicted value for 2022
+        #print(Employment_diff_2022)
+        # record the differences in a data frame
+        diff_df = pd.DataFrame(Employment_diff, columns=['STATEFP', 'Diff'])
+        # merged map
+        merged_recov = map.merge(diff_df, on='STATEFP')
 
-    # plot the heat map
-    fig, ax = plt.subplots(figsize=(12, 8))
-    custom_cmap_2 = LinearSegmentedColormap.from_list('RedToGreen',['darkred', 'orange', 'yellow', 'darkgreen']) 
-    merged_recov.plot(column='Diff',cmap=custom_cmap_2,norm=Normalize(vmin=-500000, vmax=350000),linewidth=0.8,
-        edgecolor='0.4',legend=True,legend_kwds={'label': "Total Employment difference", 'shrink': 0.6},
-        missing_kwds={'color': 'lightgrey', 'label': 'No Data'},ax=ax)
+        Maximum = max(x[1] for x in Employment_diff if x[0] != '00')
+        Minimum = min(x[1] for x in Employment_diff if x[0] != '00')
+        if Maximum > abs(Minimum):
+            maximum = Maximum
+            minimum = -Maximum
+        if Maximum < abs(Minimum):
+            maximum = -Minimum
+            minimum = Minimum
 
-    ax.set_title("Potential Loss of jobs due to Covid by State by 2022", fontsize=16, fontweight='bold')
-    ax.set_axis_off()  # Hide latitude/longitude axes
-    ax.set_xlim(-180, -60)
-    plt.tight_layout()
-    plt.show()
+        # plot the heat map
+        fig, ax = plt.subplots(figsize=(12, 8))
+        custom_cmap_2 = LinearSegmentedColormap.from_list('RedToGreen',['darkred', 'orange', 'yellow', 'green', 'darkgreen'])     
 
-    plot_job_loss('48000', 'Texas')
-    plot_job_loss('06000', 'California')
+        merged_recov.plot(column='Diff',cmap=custom_cmap_2,norm=Normalize(vmin=minimum, vmax=maximum),linewidth=0.8,
+            edgecolor='0.4',legend=True,legend_kwds={'label': "Total Employment difference", 'shrink': 0.6},
+            missing_kwds={'color': 'lightgrey', 'label': 'No Data'},ax=ax)
+
+        ax.set_title("Potential Loss of jobs due to Covid by State by "+Year, fontsize=16, fontweight='bold')
+        ax.set_axis_off()  # Hide latitude/longitude axes
+        ax.set_xlim(-180, -60)
+        plt.tight_layout()
+        plt.show()
+
+    if Task3A:
+        heatmap('2021')
+        heatmap('2022')
+        heatmap('2023')
+
+    if Task3B:
+        plot_job_loss('51000', 'Virginia')
+        plot_job_loss('48000', 'Texas')
+        plot_job_loss('06000', 'California')
+        plot_job_loss('12000', 'Florida')
+        plot_job_loss('36000', 'New York')
