@@ -31,17 +31,50 @@ By Camden Lovings and Connor Gunnell
   
 ###  Results:
 
-######  Question one:
+#####  Question one:
 
-  Graph "Poverty in the United States (2018-2023)" and "Employment in the United States (2018-2023)"
   
-######  Question two: 
+  ![Figure 1: Graph "Poverty in the United States (2018-2023)"](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Poverty%20in%20The%20United%20States%20(2018-2023).png?raw=true)
+#### Figure 1: Graph "Poverty in the United States (2018-2023)"
 
-  Heat Map "Percent Difference in Employment by State (2019 vs. 2022)" 
+
+
+  ![Figure 2: Graph "Unemployment in the United States (2018-2023)"](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Unemployment%20in%20the%20United%20States%20(2018-2023).png?raw=true)
+ #### Figure 2: Graph "Unemployment in the United States (2018-2023)"
   
-######  Question three: 
+#####  Question two: 
 
-  Heat Map: "Potential Loss of Jobs Due to COVID by State (2020-2022)"
+  ![Figure 3: Heat Map "Percent Difference in Employment by State (2019 vs. 2022)"](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Percent%20Difference%20in%20Employment%20by%20State%20(2019%20vs.%202022).png?raw=true)
+ #### Figure 3: Heat Map "Percent Difference in Employment by State (2019 vs. 2022)" 
+  
+#####  Question three: 
+
+  ![Figure 4: Potential Loss of jobs due to Covid by State by 2021](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Job%20Loss%20Due%20to%20Covid%20by%20State%20by%202021.png)
+ #### Figure 4: Potential Loss of jobs due to Covid by State by 2021
+
+  ![Figure 5: Potential Loss of jobs due to Covid by State by 2022](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Loss%20of%20Jobs%20Due%20to%20Covid%20by%20State%20by%202022.png)
+ #### Figure 5: Potential Loss of jobs due to Covid by State by 2022
+
+  ![Figure 6: Potential Loss of jobs due to Covid by State by 2023](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Loss%20of%20Jobs%20Due%20to%20Covid%20by%20State%20by%202023.png)
+ #### Figure 6: Potential Loss of jobs due to Covid by State by 2023
+
+  ![Figure 7: Prediction vs Actual in the United States](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20the%20United%20States.png)
+ #### Figure 7: Prediction vs Actual in the United States
+
+  ![Figure 8: Prediction vs Actual in Virginia](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20Virginia.png)
+ #### Figure 8: Prediction vs Actual in Virginia
+
+  ![Figure 9: Prediction vs Actual in Texas](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20Texas.png)
+ #### Figure 9: Prediction vs Actual in Texas
+
+  ![Figure 10: Prediction vs Actual in California](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20California.png)
+ #### Figure 10: Prediction vs Actual in California
+
+  ![Figure 8: Prediction vs Actual in Florida](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20Florida.png)
+ #### Figure 11: Prediction vs Actual in Florida
+
+ ![Figure 12: Prediction vs Actual in New York](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20New%20York.png)
+ #### Figure 12: Prediction vs Actual in New York
   
 ###  Conclusions    
 
