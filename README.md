@@ -1,31 +1,39 @@
 # ENGR-315-Final-Project: The Effects of COVID-19 on the United States
 
+**Team COVID Catchers**
 By Camden Lovings and Connor Gunnell
 
 ###  Objective and Motivation:
 
-  To analyze data regarding population, Poverty, and Unemployment to find relationships and correlations pertaining to the 2020 COVID-19 pandemic, and particularly the recovery following it.
-  The team plans to utilize the County-Level Datasets provided by the Department of Agriculture and the US Census Bureau. This data covers 7 files, which are planned to be combined into a list. This dataset lists data for  poverty, unemployment, median household income, and population over 7 unique CSV files. The primary goal is to try and interpret the data and find potential correlations between the different files. To do this, we are planning to ask these 3 questions:
-    1. By what measure can we find the economic effects of COVID-19 on the United States? Poverty, education or unemployment? 
-    2. What was the general recovery of the United States from the COVID-19 pandemic? 
-    3. What was the overall job loss in the US due to the COVID-19 pandemic?  
+  COVID-19 had a major effect on the economy of the United States, and the goal of the team was to measure of the effect and recovery of all the states in the aftermath of the COVID-19 Pandemic.
+  To this end, data was analyzed regarding population, poverty, and unemployment to find relationships and correlations pertaining to the year 2020. The team utilized County-Level Datasets provided by the Department of Agriculture and the US Census Bureau. This data covers 7 files, which are planned to be combined into a list. This dataset lists data for  poverty, unemployment, median household income, and population over 7 unique CSV files. The primary goal is to try and interpret the data and find potential correlations between the different files. To do this, we are planning to ask these 3 questions:
 
 ###  Introduction/Context of project: 
 
-  Within the Department of Agriculture dataset there are four sets of data, and each outlines different subjects: population, education, poverty, and unemployment Each dataset comes with a note about the data. For example, the poverty data explains the number of people below the poverty line, and how it counts families combined as being in poverty. Within this original dataset, we planned originally to examine education data, but found there was inconsistent labeling and no year-by-year data available on education for the years of 2017 - 2023. After this, we pivoted, and found year-by-year poverty data provided by the US census bureau. This data shows the civilian labor force, employed and employed populations, and the unemployment rate for all localities in the US and Puerto Rico. 
+  The team used three datasets.
+  | Dataset | Source | Contents
+  |---|---|---|
+| Unemployment (2000-2023) | USDA ERS County-Level Data Sets (derived from BLS data) | Civilian labor force, employed, unemployed, and unemployment rate for every US locality | 
+| Poverty (SAIPE 2018-2023) | U.S. Census Bureau, Small Area Income and Poverty Estimates | Poverty counts and percentages by age group for the US, States, and Counties (+ equivalents like independent Cities, Parishes, and Boroughs) |
+| State Boundaries | U.S. Census TIGER/Line | Geometry Used by Geopandas for Heatmaps |
 
-  ###  Current Questions aiming to answer:
+  Within the Department of Agriculture dataset there are four sets of data, and each outlines different subjects: population, education, poverty, and unemployment. Each dataset comes with a note about the data. For example, the poverty data explains the number of people below the poverty line, and how it counts families combined as being in poverty. Within this USDA dataset, we planned originally to examine education data, but found there was inconsistent labeling and no year-by-year data available on education for the years of 2017 - 2023. After this, we pivoted, and found year-by-year unemployment data provided by the US census bureau. This data shows the civilian labor force, employed and employed populations, and the unemployment rate for all localities in the US and Puerto Rico. In both datasets, FIPS code identifies localities, with state-level rows ending in "000", and "00000" is the national data.
 
-    1. By what measure can we find the economic effects of COVID-19 on the United States? Poverty, education or  unemployment? 
+  ###  Questions: 
+
+    1. In measuring the effects of COVID-19 on the economy, which is a better indicator: Poverty? Unemployment?
     2. What was the general recovery of the United States from the COVID-19 pandemic? 
     3. What was the overall job loss in the US due to the COVID-19 pandemic?  
 
   
 ###  Implementation Details:
 
-  Each Data set were turned into data frames using a panda "pd.read_csv" and stored as employment before being reduced to labor. The Fips code where then increased to five digits using ".astype(str).str.zfill(5)". The geometric data was stored using a geopandas "gpd.read_file". Once the data was collected for poverty and employment the valued was stored for each year, each was then plotted for 2018 to 2023 for task 1. 
+  Each Data set were turned into data frames using a panda "pd.read_csv" and stored as employment before being reduced to labor. The Fips code where then increased to five digits using ".astype(str).str.zfill(5)". The geometric data was stored using a geopandas "gpd.read_file". Geopandas was not a library we had installed, so we had to install it using
+  > pip install geopandas
 
-  For task 2, a the data frames where filtered to just  2019 and 2022 using ".str.contains" functions. For each unique FIPS code in the data, the percent difference between the 2019 and 2022 civilian labor force values where collected and stored in a list. This list was turned into a dataframe which was merged based on the FIPS codes with the geo data and plotted. Since the geometry data had the allusion islands on the right side of the map creating a lot of empty space an ".xlim" was used to restrict the plot to just the United States.
+  Once the data was collected for poverty and employment the valued was stored for each year, each was then plotted for 2018 to 2023 for task 1. 
+
+  For task 2, a the data frames where filtered to just  2019 and 2022 using ".str.contains" functions. For each unique FIPS code in the data, the percent difference between the 2019 and 2022 civilian labor force values where collected and stored in a list. This list was turned into a dataframe which was merged based on the FIPS codes with the geo data and plotted. Since the geometry data had the Aleutian islands on the right side of the map creating a lot of empty space an ".xlim" was used to restrict the plot to just the United States.
 
   For task 3 A Linear Regression was used to predict labor numbers had covid not happened based on values from 2000 to 2019. A line graph was made with Virginia first to demonstrate the drop. A graph of predicated and actual values where both plotted with the predicated values being represented with a dashed line and plotted after the first so both could be overlayed with each other. To create the heat map a for loop was utilized to create a list of the difference between the actual 2022 value and the predicted 2022 value. The predication was subtracted from the actual so a job loss would be represented with a negative number. The values where plotted with the geography data.
   
@@ -87,3 +95,4 @@ By Camden Lovings and Connor Gunnell
     [1] U.S. Department of Agriculture, Economic Research Service. (2025, January 31). County-level data sets. https://www.ers.usda.gov/data-products/county-level-data-sets/documentation, Accessed October 21st, 2026.
     [2] US Census Bureau, “SAIPE Datasets,” Census.gov, Dec. 16, 2024. https://www.census.gov/programs-surveys/saipe/data/datasets.html
     [3] B. Spilsbury, “Making Heat Maps with Literal Maps: How to Use Python to Construct a Chloropleth,” Towards Data Science, Oct. 05, 2020. https://towardsdatascience.com/making-heat-maps-with-literal-maps-how-to-use-python-to-construct-a-chloropleth-6b65e4e33905/
+    [4] https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
