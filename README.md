@@ -5,8 +5,8 @@
 
 ##  Objective and Motivation:
 
-  COVID-19 had a major effect on the economy of the United States, and the goal of the team was to measure of the effect and recovery of all the states in the aftermath of the COVID-19 Pandemic.
-  To this end, data was analyzed regarding population, poverty, and unemployment to find relationships and correlations pertaining to the year 2020. The team utilized County-Level Datasets provided by the Department of Agriculture and the US Census Bureau. This data covers 7 files, which are planned to be combined into a list. This dataset lists data for  poverty, unemployment, median household income, and population over 7 unique CSV files. The primary goal is to try and interpret the data and find potential correlations between the different files. To do this, we are planning to ask these 3 questions:
+  COVID-19 had a major effect on the economy of the United States, and the goal of the team was to measure the effect and recovery of all the states in the aftermath of the COVID-19 Pandemic.
+  To this end, data was analyzed regarding population, poverty, and unemployment to find relationships and correlations pertaining to the year 2020. The team utilized County-Level Datasets provided by the Department of Agriculture and the US Census Bureau. This data covers seven files, which are planned to be combined into a list. This dataset lists data for poverty, unemployment, median household income, and population over seven unique CSV files. The primary goal is to try and interpret the data and find potential correlations between the different files.
 
 ##  Introduction/Context of project: 
 
@@ -17,7 +17,7 @@
 | Poverty (SAIPE 2018-2023) | U.S. Census Bureau, Small Area Income and Poverty Estimates | Poverty counts and percentages by age group for the US, States, and Counties (+ equivalents like independent Cities, Parishes, and Boroughs) |
 | State Boundaries | U.S. Census TIGER/Line | Geometry Used by Geopandas for Heatmaps |
 
-  Within the Department of Agriculture dataset there are four sets of data, and each outlines different subjects: population, education, poverty, and unemployment. Each dataset comes with a note about the data. For example, the poverty data explains the number of people below the poverty line, and how it counts families combined as being in poverty. Within this USDA dataset, we planned originally to examine education data, but found there was inconsistent labeling and no year-by-year data available on education for the years of 2017 - 2023. After this, we pivoted, and found year-by-year unemployment data provided by the US census bureau. This data shows the civilian labor force, employed and employed populations, and the unemployment rate for all localities in the US and Puerto Rico. In both datasets, FIPS code identifies localities, with state-level rows ending in "000", and "00000" is the national data.
+  Within the Department of Agriculture dataset, there are four sets of data, and each outlines different subjects: population, education, poverty, and unemployment. Each dataset comes with a note about the data. For example, the poverty data explains the number of people below the poverty line, and how it counts families as combined units. Within this USDA dataset, we planned originally to examine education data, but found there was inconsistent labeling and no year-by-year data available on education for the years of 2017 - 2023. After this, we pivoted, and found year-by-year unemployment data provided by the USDA and US Census Bureau. This data shows the civilian labor force, employed and employed populations, and the unemployment rate for all localities in the US and Puerto Rico. In both datasets, the FIPS code identifies localities, with state-level rows ending in "000", and "00000" is the national data.
 
   ##  Questions: 
 
@@ -28,14 +28,15 @@
   
 ##  Implementation Details:
 
-  Each Data set were turned into data frames using a panda "pd.read_csv" and stored as employment before being reduced to labor. The Fips code where then increased to five digits using ".astype(str).str.zfill(5)". The geometric data was stored using a geopandas "gpd.read_file". Geopandas was not a library we had installed, so we had to install it using
+  Each Data set was turned into data frames using a panda "pd.read_csv" and stored as employment before being reduced to labor. The FIPS code were then increased to five digits using ".astype(str).str.zfill(5)". The geometric data was stored using a GeoPandas "gpd.read_file". GeoPandas was not a library we had installed, so we had to install it using
   > pip install geopandas
 
-  Once the data was collected for poverty and employment the valued was stored for each year, each was then plotted for 2018 to 2023 for task 1. 
+  Once the data was collected for poverty and employment the values were stored for each year, each was then plotted from 2018 to 2023 for task 1. 
 
-  For task 2, a the data frames where filtered to just  2019 and 2022 using ".str.contains" functions. For each unique FIPS code in the data, the percent difference between the 2019 and 2022 civilian labor force values where collected and stored in a list. This list was turned into a dataframe which was merged based on the FIPS codes with the geo data and plotted. Since the geometry data had the Aleutian islands on the right side of the map creating a lot of empty space an ".xlim" was used to restrict the plot to just the United States.
+  For task 2, the data frames where filtered to each year between 2021 and 2022 using ".str.contains" functions. For each unique FIPS code in the data, the percent difference between the 2019 and 2022 employed population values where collected and stored in a list. This list was turned into a dataframe which was merged based on the FIPS codes with the geo data and plotted. Since the geometry data had the Aleutian Islands on the right side of the map creating a lot of empty space an ".xlim" was used to restrict the plot to just the United States.
 
-  For task 3 A Linear Regression was used to predict labor numbers had covid not happened based on values from 2000 to 2019. A line graph was made with Virginia first to demonstrate the drop. A graph of predicated and actual values where both plotted with the predicated values being represented with a dashed line and plotted after the first so both could be overlayed with each other. To create the heat map a for loop was utilized to create a list of the difference between the actual 2022 value and the predicted 2022 value. The predication was subtracted from the actual so a job loss would be represented with a negative number. The values where plotted with the geography data.
+  For task 3, A linear regression was used to predict labor numbers had COVID-19 not happened based on values from 2000 to 2019. Then, a heat map was generated for each year from 2021 to 2023, comparing the total employed population that was expected vs the actual employed population. To create the heat map a for loop was utilized to create a list of the difference between the actual 2022 value and the predicted 2022 value. The predication was subtracted from the actual so a job loss would be represented with a negative number. The values where plotted with the geography data.
+  After this, line graphs were generated showing the plot of expected vs actual jobs for the United States, California, Florida, New York, Texas, and Virginia. A graph of predicted and actual values where both plotted with the predicated values being represented with a dashed line and plotted after the first so both could be overlayed with each other. 
   
 ##  Results:
 
@@ -55,14 +56,14 @@
   
 ###  Question three: 
 
-  ![Figure 4: Potential Loss of jobs due to Covid by State by 2021](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Job%20Loss%20Due%20to%20Covid%20by%20State%20by%202021.png)
- #### Figure 4: Potential Loss of Jobs due to Covid by State by 2021
+  ![Figure 4: Potential Loss of Jobs Due to Covid by State by 2021](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Job%20Loss%20Due%20to%20Covid%20by%20State%20by%202021.png)
+ #### Figure 4: Potential Loss of Jobs Due to Covid by State by 2021
 
-  ![Figure 5: Potential Loss of jobs due to Covid by State by 2022](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Loss%20of%20Jobs%20Due%20to%20Covid%20by%20State%20by%202022.png)
- #### Figure 5: Potential Loss of Jobs due to Covid by State by 2022
+  ![Figure 5: Potential Loss of Jobs Due to Covid by State by 2022](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Loss%20of%20Jobs%20Due%20to%20Covid%20by%20State%20by%202022.png)
+ #### Figure 5: Potential Loss of Jobs Due to Covid by State by 2022
 
-  ![Figure 6: Potential Loss of jobs due to Covid by State by 2023](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Loss%20of%20Jobs%20Due%20to%20Covid%20by%20State%20by%202023.png)
- #### Figure 6: Potential Loss of Jobs due to Covid by State by 2023
+  ![Figure 6: Potential Loss of Jobs Due to Covid by State by 2023](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Potential%20Loss%20of%20Jobs%20Due%20to%20Covid%20by%20State%20by%202023.png)
+ #### Figure 6: Potential Loss of Jobs Due to Covid by State by 2023
 
   ![Figure 7: Prediction vs Actual in the United States](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20the%20United%20States.png)
  #### Figure 7: Prediction vs Actual in the United States
@@ -76,7 +77,7 @@
   ![Figure 10: Prediction vs Actual in California](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20California.png)
  #### Figure 10: Prediction vs Actual in California
 
-  ![Figure 8: Prediction vs Actual in Florida](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20Florida.png)
+  ![Figure 11: Prediction vs Actual in Florida](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20Florida.png)
  #### Figure 11: Prediction vs Actual in Florida
 
  ![Figure 12: Prediction vs Actual in New York](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Prediction%20vs%20Actual%20in%20New%20York.png)
@@ -85,21 +86,21 @@
 ##  Conclusions    
 
 ### Question 1: 
-  In "Poverty in the United States (2018-2023)" and "Employment in the United States (2018-2023)" there was a massive spike in unemployment. The unemployment rate increased greatly, from under 4% in 2019 to over 8% in 2020. For poverty rate, the poverty rate decreased in 2020 by nearly 0.5%, before increasing back to pre-COVID numbers. This could be due to stimulus checks and costs of living being lower allowing for some straddling the poverty line to jump above it. 
+  In "Poverty in the United States (2018-2023)" and "Employment in the United States (2018-2023)" there was a massive spike in unemployment. The unemployment rate increased greatly, from under 4% in 2019 to over 8% in 2020. For poverty rate, the poverty rate decreased in 2020 by nearly 0.5%, before increasing back to pre-COVID numbers. This could be due to stimulus checks and costs of living being lower, which allowed for some who were straddling the poverty line to jump above it. 
   
   Because of this data, it was concluded that the unemployment rate was a better measure because it shows an immediate, noticeable response. This was a surprise, as this was not the expectation. 
 
 ### Question 2:
-  In the heat map "Percent Difference in Employment by State (2019 vs. 2022)," the map shows how each state recovered, with states in green seeing growth compared to where they sat per-pandemic. What can be seen is some states recovered well, with Utah gaining the recovering the most compared to pre-COVID levels, while Maryland fared the worst. In general, the southern and western mountain states recovered well, while the northeast struggled to recover the most. 
+  In the heat map "Percent Difference in Unemployment by State (2019 vs. 2022)," the map shows how each state recovered, with states in green seeing growth compared to where they sat pre-pandemic. What can be seen is that some states recovered well, with Utah recovering and surpassing the most compared to pre-COVID levels, while Maryland fared the worst. In general, the southern and western mountain states recovered well, while the northeast struggled to recover the most. 
   
-  It was a surprise that Maryland fared so poorly, as its relatively small size suggests overlap in job markets with the states around it, and the states around it recovered to near-2019 numbers, while Maryland was an outlier in its poor performance.
+  It was a surprise that Maryland fared so poorly, as its relatively small size suggests overlap in job markets with the states around it. The surrounding states recovered to near-2019 numbers, while Maryland was an outlier in its poor performance.
 
   ### Question 3: 
-  Question 3's "Potential Job Loss Due to COVID by State" heat maps for 2021, 2022, and 2023 highlight interesting results. California's 2021 performance was an outlier, but may be due to the state's largest population, not total percentage. As well, Texas seemed to have fared poorly, alongside New York. California's performance was so bad, it skewed all 2021 data, with it single-handedly bringing down the minimum of the graph.
+  Question 3's "Potential Job Loss Due to COVID by State" heat maps for 2021, 2022, and 2023 highlight interesting results. California's 2021 performance was an outlier, but this may be due to the state's largest population, not total percentage. As well, Texas seemed to have fared poorly, alongside New York. California's performance was so bad that it skewed all 2021 data, with it single-handedly bringing down the minimum of the graph.
   
-  In 2022, many states began to re-open their economies, and this is best seen in who performed best. Earlier openers like Florida, Texas, North Carolina, and Arizona gained the most jobs compared to the pre-COVID trend. New York, California, Virginia, and Maryland appeared to be the worst performers that year. 
+  In 2022, many states began to re-open their economies, and this is best seen in who performed best. States that re-opened like Florida, Texas, North Carolina, and Arizona gained the most jobs compared to the pre-COVID trend. New York, California, Virginia, and Maryland appeared to be the worst performers that year. 
   
-  By 2023, the US economy had reopened itself post-COVID, and this is best seen in the recovery. All states have either reached or surpassed their projected numbers from the linear regression prediction. States previously in the negative like Virginia gave reached the green again, and the biggest performers post-COVID can be seen in Texas, California, and Michigan, while New York, California, and Illinois appear to be the worst performers.
+  By 2023, the US economy had re-opened itself post-COVID, and this is best seen in the recovery. Most states had either reached or surpassed their projected numbers from the linear regression prediction. States previously in the negative like Virginia reached the green again, and the biggest performers post-COVID can be seen in Texas, California, and Michigan, while New York, California, and Illinois appear to be the worst performers.
   
   After these heat maps were generated, five states were selected to be examined closer, generating a graph of predicted vs actual labor force numbers for California, Florida, New York, Texas, Virginia, as well as the US as a whole. What can be seen is that as shown in the heat maps, many states had strong falls followed by quick growth. California and New York nearly reached the linear regression line, but never did reach expected numbers. Virginia just barely surpassed projections in 2023. Texas and Florida saw sharp growth between 2021 and 2022. The country as a whole recovered by 2022, surpassing the expected American labor force numbers. 
 
@@ -110,7 +111,7 @@
 
 ## Individual Reflections: 
   ##### Camden Lovings
-  Overall, I thought this was an interesting experiment, and it surprised me how much data was available at the local-level for all of the economic data. I learned a lot about the post-COVID economic outlook. I learned that I should not be afraid to pivot when something is not working. There were multiple times where proper data could not be found, and a decision was made to try and make things work but using different, available sources. If I were to do this differently now, I would look at population trends alongside the data done, as I think there may be a correlation in states that saw growth in workforce numbers vs the overall population growth of these states. 
+  Overall, I thought this was an interesting experiment, and it surprised me how much data was available at the local-level for all of the economic data. I learned a lot about the post-COVID economic outlook. I learned that I should not be afraid to pivot when something is not working. There were multiple times when proper data could not be found, and a decision was made to try and make things work but using different, available sources. If I were to do this differently now, I would look at population trends alongside the data done, as I think there may be a correlation in states that saw growth in workforce numbers vs the overall population growth of these states. 
   
   Since the start of this course, I think I learned a lot about coding, and especially learned a lot about reading code. Especially as I was primarily support on the coding-side of this project, I learned a lot about how to read the code and figure out what it was telling me. My coding skills as a whole saw a lot of growth, but I definitely would still struggle to write code from scratch without some sort of reference like internet forums or code like our in-class assignments. My biggest feedback on this assignment is making the ReadMe requirements for the final submission a little clearer, as it has felt like at times I needed to go through three pages to find what I could have found on one bullet list. I think my study habits got better as the semester went on, as I got into a habit of turning work in earlier when possible. I think generally the class could be more engaging, but I think unfortunately, it is hard to get a full class engaged on learning a coding language. If a student loses where they are in class, they are likely to either stop showing up or slack in class, as the may feel lost otherwise. I think that has less to do with the course and more to do with coding as a concept. 
 
