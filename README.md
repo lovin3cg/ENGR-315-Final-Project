@@ -52,7 +52,7 @@ By Camden Lovings and Connor Gunnell
   
 #####  Question two: 
 
-  ![Figure 3: Heat Map "Percent Difference in Employment by State (2019 vs. 2022)"](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Percent%20Difference%20in%20Employment%20by%20State%20(2019%20vs.%202022).png?raw=true)
+  ![Figure 3: Heat Map "Percent Difference in Employment by State (2019 vs. 2022)"](https://github.com/lovin3cg/ENGR-315-Final-Project/blob/main/Figures%20Produced%20By%20Code/Percent%20Difference%20in%20Employment%20by%20State%20(2019%20vs.%202022).png)
  #### Figure 3: Heat Map "Percent Difference in Employment by State (2019 vs. 2022)" 
   
 #####  Question three: 
