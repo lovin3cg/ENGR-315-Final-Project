@@ -86,6 +86,8 @@
 ##  Conclusions    
 
 ### Question 1: 
+  We decided to use poverty or employment as we felt these best reflected the experience and quality of life of the average American compared to something like gross domestic product. In addition the effects of covid on both were more readily apparent and immediate compared to it's effects on education.
+  
   In "Poverty in the United States (2018-2023)" and "Employment in the United States (2018-2023)" there was a massive spike in unemployment. The unemployment rate increased greatly, from under 4% in 2019 to over 8% in 2020. For poverty rate, the poverty rate decreased in 2020 by nearly 0.5%, before increasing back to pre-COVID numbers. This could be due to stimulus checks and costs of living being lower, which allowed for some who were straddling the poverty line to jump above it. 
   
   Because of this data, it was concluded that the unemployment rate was a better measure because it shows an immediate, noticeable response. This was a surprise, as this was not the expectation. 
@@ -96,7 +98,9 @@
   It was a surprise that Maryland fared so poorly, as its relatively small size suggests overlap in job markets with the states around it. The surrounding states recovered to near-2019 numbers, while Maryland was an outlier in its poor performance.
 
   ### Question 3: 
-  Question 3's "Potential Job Loss Due to COVID by State" heat maps for 2021, 2022, and 2023 highlight interesting results. California's 2021 performance was an outlier, but this may be due to the state's largest population, not total percentage. As well, Texas seemed to have fared poorly, alongside New York. California's performance was so bad that it skewed all 2021 data, with it single-handedly bringing down the minimum of the graph.
+  Question 3's "Potential Job Loss Due to COVID by State" heat maps for 2021, 2022, and 2023 highlight interesting results. 
+  
+  California's 2021 performance was an outlier, but this may be due to the state's largest population, not total percentage. As well, Texas seemed to have fared poorly, alongside New York. California's performance was so bad that it skewed all 2021 data, with it single-handedly bringing down the minimum of the graph.
   
   In 2022, many states began to re-open their economies, and this is best seen in who performed best. States that re-opened like Florida, Texas, North Carolina, and Arizona gained the most jobs compared to the pre-COVID trend. New York, California, Virginia, and Maryland appeared to be the worst performers that year. 
   
@@ -104,7 +108,7 @@
   
   After these heat maps were generated, five states were selected to be examined closer, generating a graph of predicted vs actual labor force numbers for California, Florida, New York, Texas, Virginia, as well as the US as a whole. What can be seen is that as shown in the heat maps, many states had strong falls followed by quick growth. California and New York nearly reached the linear regression line, but never did reach expected numbers. Virginia just barely surpassed projections in 2023. Texas and Florida saw sharp growth between 2021 and 2022. The country as a whole recovered by 2022, surpassing the expected American labor force numbers. 
 
-## Actions That Need To Be Completed (How to Reproduce the Results)
+## Actions That Need To Be Completed to Run the Code (How to Reproduce the Results)
   1. Clone the repo, ensure all files go into a "Project" folder. 
   2. Download the data files, ensuring the data files are listed inside of Project/Data/. /archived data/ folder is not useful, but was an artifact from before our pivot points. 
   3. Compared produced figures with images generated in Project/Figures Produced By Code/
