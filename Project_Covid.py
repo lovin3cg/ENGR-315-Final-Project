@@ -143,7 +143,7 @@ if Task2:
         edgecolor='0.4',legend=True,legend_kwds={'label': "Recovery Rate (%)", 'shrink': 0.6},
         missing_kwds={'color': 'lightgrey', 'label': 'No Data'},ax=ax)
 
-    ax.set_title("Percent difference in Employment by State (2019 vs. 2022)", fontsize=16, fontweight='bold')
+    ax.set_title("Percent Difference in Employment by State (2019 vs. 2022)", fontsize=16, fontweight='bold')
     ax.set_axis_off()
     ax.set_xlim(-180, -60)
     plt.tight_layout()
@@ -187,7 +187,7 @@ if Task3:
         plt.axvline(x=2020, color='black', linestyle='--', linewidth=2, label='Covid-19 Pandemic') # covid maker
         plt.plot(x, covid_value, color='r', linestyle='-', label='Actual Data Post-Covid')
         plt.plot(x, precovid_values_list, color='g', linestyle='--', label='Pre-Covid Predictions') # plot this one second so it overlays the other
-        plt.title('Prediction vs actual in '+ State)
+        plt.title('Prediction vs Actual in '+ State)
         plt.xlabel('Year')
         plt.ylabel('Labor Force')
         plt.ylim(predictiona*0.9, predictiona*1.10)  
@@ -239,7 +239,7 @@ if Task3:
             edgecolor='0.4',legend=True,legend_kwds={'label': "Total Employment difference", 'shrink': 0.6},
             missing_kwds={'color': 'lightgrey', 'label': 'No Data'},ax=ax)
 
-        ax.set_title("Potential Loss of jobs due to Covid by State by "+Year, fontsize=16, fontweight='bold')
+        ax.set_title("Potential Loss of Jobs Due to Covid by State by "+Year, fontsize=16, fontweight='bold')
         ax.set_axis_off()  # Hide latitude/longitude axes
         ax.set_xlim(-180, -60)
         plt.tight_layout()
